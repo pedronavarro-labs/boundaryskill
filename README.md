@@ -1,10 +1,10 @@
-# skillgate
+# boundaryskill
 
 Static safety auditor for AI agent skills. Scan a skill **before** you
 install it and see what it would ask your agent to do.
 
 Community skill catalogs claim to be "safety-reviewed", yet ship thousands
-of imported skills containing unreviewed scripts. skillgate reads the
+of imported skills containing unreviewed scripts. boundaryskill reads the
 `SKILL.md` and every bundled script and flags:
 
 - **Prompt injection** — "ignore previous instructions", "don't tell the user"
@@ -21,9 +21,9 @@ anything from the skill under audit.
 ## Usage
 
 ```bash
-python3 skillgate.py scan path/to/skill
-python3 skillgate.py scan path/to/catalog --catalog
-python3 skillgate.py scan path/to/skill --json
+python3 boundaryskill.py scan path/to/skill
+python3 boundaryskill.py scan path/to/catalog --catalog
+python3 boundaryskill.py scan path/to/skill --json
 ```
 
 Exit codes: `0` SAFE, `1` REVIEW, `2` DANGEROUS — drop it in CI or a

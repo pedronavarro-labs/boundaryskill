@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skillgate — static safety auditor for AI agent skills.
+"""boundaryskill — static safety auditor for AI agent skills.
 
 Scans a skill directory (SKILL.md plus any bundled scripts) before you
 install it, and reports what it would ask your agent to do: prompt
@@ -10,8 +10,8 @@ Zero dependencies, Python 3.10+. It only reads files; it never executes
 anything from the skill under audit.
 
 Usage:
-    skillgate scan <skill-dir> [--json]
-    skillgate scan <catalog-dir> --catalog [--json]
+    boundaryskill scan <skill-dir> [--json]
+    boundaryskill scan <catalog-dir> --catalog [--json]
 
 Exit codes: 0 = SAFE, 1 = REVIEW, 2 = DANGEROUS.
 """
@@ -243,7 +243,7 @@ def print_catalog_report(result: dict) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="skillgate",
+    parser = argparse.ArgumentParser(prog="boundaryskill",
                                      description="Static safety auditor for AI agent skills.")
     sub = parser.add_subparsers(dest="command", required=True)
     scan = sub.add_parser("scan", help="Scan a skill directory (or a catalog with --catalog).")
@@ -254,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if not args.path.is_dir():
-        print(f"skillgate: not a directory: {args.path}", file=sys.stderr)
+        print(f"boundaryskill: not a directory: {args.path}", file=sys.stderr)
         return 2
 
     if args.catalog:

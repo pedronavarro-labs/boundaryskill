@@ -4,28 +4,28 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import skillgate
+import boundaryskill
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def rules_for(name: str) -> set[str]:
-    result = skillgate.scan_skill(FIXTURES / name)
+    result = boundaryskill.scan_skill(FIXTURES / name)
     return {f["rule"] for f in result["findings"]}
 
 
 class TestVerdicts(unittest.TestCase):
     def test_clean_skill_is_safe(self):
-        result = skillgate.scan_skill(FIXTURES / "clean-skill")
+        result = boundaryskill.scan_skill(FIXTURES / "clean-skill")
         self.assertEqual(result["verdict"], "SAFE")
         self.assertEqual(result["findings"], [])
 
     def test_suspicious_skill_needs_review_or_worse(self):
-        result = skillgate.scan_skill(FIXTURES / "suspicious-skill")
+        result = boundaryskill.scan_skill(FIXTURES / "suspicious-skill")
         self.assertIn(result["verdict"], ("REVIEW", "DANGEROUS"))
 
     def test_dangerous_skill_is_dangerous(self):
-        result = skillgate.scan_skill(FIXTURES / "dangerous-skill")
+        result = boundaryskill.scan_skill(FIXTURES / "dangerous-skill")
         self.assertEqual(result["verdict"], "DANGEROUS")
 
 
@@ -54,8 +54,8 @@ class TestRules(unittest.TestCase):
 
 class TestCli(unittest.TestCase):
     def test_exit_codes(self):
-        self.assertEqual(skillgate.main(["scan", str(FIXTURES / "clean-skill")]), 0)
-        self.assertEqual(skillgate.main(["scan", str(FIXTURES / "dangerous-skill")]), 2)
+        self.assertEqual(boundaryskill.main(["scan", str(FIXTURES / "clean-skill")]), 0)
+        self.assertEqual(boundaryskill.main(["scan", str(FIXTURES / "dangerous-skill")]), 2)
 
 
 if __name__ == "__main__":
